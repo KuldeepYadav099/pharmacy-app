@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import "./Verify.css"
@@ -46,4 +45,4 @@ const Verify = () => {
     )
 }
 
-export default Verify
+export default Verify;

@@ -1,8 +1,8 @@
-import React, { useContext, useEffect, useState, } from 'react';
-import './PlaceOrder.css';
-import { StoreContext } from '../../context/StoreContext';
-import axios from 'axios';
-import { useNavigate } from "react-router-dom";
+import React, { useContext, useEffect, useState, } from 'react'
+import './PlaceOrder.css'
+import { StoreContext } from '../../context/StoreContext'
+import axios from 'axios'
+import { useNavigate } from "react-router-dom"
 
 const PlaceOrder = () => {
   const {
@@ -11,9 +11,9 @@ const PlaceOrder = () => {
     food_list,
     cartItems,
     url
-  } = useContext(StoreContext);
+  } = useContext(StoreContext)
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false)
 
   const [data, setData] = useState({
     firstName: '',
@@ -25,7 +25,7 @@ const PlaceOrder = () => {
     zipcode: '',
     country: '',
     phone: ''
-  });
+  })
 
   const onChangeHandler = (event) => {
     const { name, value } = event.target;
@@ -33,8 +33,8 @@ const PlaceOrder = () => {
     setData((prev) => ({
       ...prev,
       [name]: value
-    }));
-  };
+    }))
+  }
 
   const placeOrder = async (event) => {
     event.preventDefault();
@@ -54,7 +54,7 @@ const PlaceOrder = () => {
         .map((item) => ({
           ...item,
           quantity: cartItems[item._id]
-        }));
+        }))
 
       if (orderItems.length === 0) {
         alert('Your cart is empty. Please add a medicine first.');
@@ -72,7 +72,7 @@ const PlaceOrder = () => {
         address: data,
         items: orderItems,
         amount: subtotal + 2
-      };
+      }
 
       console.log('Sending order:', orderData);
 
@@ -84,7 +84,7 @@ const PlaceOrder = () => {
             token: token
           }
         }
-      );
+      )
 
       console.log('Backend response:', response.data);
 
@@ -94,29 +94,29 @@ const PlaceOrder = () => {
         console.error(
           'Stripe session URL missing:',
           response.data
-        );
+        )
 
         alert(
           response.data.message ||
           'Unable to start payment. Check the browser console.'
-        );
+        )
       }
     } catch (error) {
       console.error('Payment error:', error);
       console.error(
         'Backend error response:',
         error.response?.data
-      );
+      )
 
       alert(
         error.response?.data?.message ||
         error.message ||
         'Payment failed. Please check the console.'
-      );
+      )
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   const navigate = useNavigate();
 
@@ -258,7 +258,7 @@ const PlaceOrder = () => {
         </div>
       </div>
     </form>
-  );
-};
+  )
+}
 
 export default PlaceOrder;

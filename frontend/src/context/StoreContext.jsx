@@ -64,7 +64,7 @@ const StoreContextProvider=(props)=>{
     } catch (error) {
         console.error("Error loading cart:", error);
     }
-};
+}
 
 
     useEffect(() => {
@@ -79,7 +79,7 @@ const StoreContextProvider=(props)=>{
         }
 
         loadData();
-    }, []);
+    }, [])
 
 
     const contextValue={
@@ -99,4 +99,4 @@ const StoreContextProvider=(props)=>{
         </StoreContext.Provider>
     )
 }
-export default StoreContextProvider
+export default StoreContextProvider;

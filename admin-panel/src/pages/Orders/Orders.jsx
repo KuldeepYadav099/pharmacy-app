@@ -1,27 +1,26 @@
-
-import React, { useState, useEffect } from 'react';
-import './Orders.css';
-import axios from 'axios';
-import { toast } from 'react-toastify';
-import { assets } from '../../assets/assets';
+import React, { useState, useEffect } from 'react'
+import './Orders.css'
+import axios from 'axios'
+import { toast } from 'react-toastify'
+import { assets } from '../../assets/assets'
 
 const Orders = ({ url }) => {
-  const [orders, setOrders] = useState([]);
+  const [orders, setOrders] = useState([])
 
   const fetchAllOrders = async () => {
     try {
-      const response = await axios.get(url + '/api/order/list');
+      const response = await axios.get(url + '/api/order/list')
 
       if (response.data.success) {
-        setOrders(response.data.data);
+        setOrders(response.data.data)
       } else {
-        toast.error('Error fetching orders');
+        toast.error('Error fetching orders')
       }
     } catch (error) {
-      console.error('Fetch orders error:', error);
-      toast.error('Could not fetch orders');
+      console.error('Fetch orders error:', error)
+      toast.error('Could not fetch orders')
     }
-  };
+  }
 
   const statusHandler = async (event, orderId) => {
     try {
@@ -31,7 +30,7 @@ const Orders = ({ url }) => {
           orderId,
           status: event.target.value
         }
-      );
+      )
 
       if (response.data.success) {
         toast.success('Order status updated');
@@ -43,7 +42,7 @@ const Orders = ({ url }) => {
       console.error('Status update error:', error);
       toast.error('Could not update order status');
     }
-  };
+  }
 
   useEffect(() => {
     fetchAllOrders();
@@ -100,7 +99,7 @@ const Orders = ({ url }) => {
         ))}
       </div>
     </div>
-  );
-};
+  )
+}
 
 export default Orders;
