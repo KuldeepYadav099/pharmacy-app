@@ -5,20 +5,30 @@ const StoreContextProvider=(props)=>{
 
     const [cartItems,setCartItems]=useState({});
     const url = "http://localhost:4000"
-    const [token,setToken] = useState("");
+    
+    const [token, setToken] = useState(
+       localStorage.getItem("token") || ""
+    );
+
     const [food_list,setMedList] = useState([])
 
-    const addToCart=(itemId)=>{
+    const addToCart= async (itemId)=>{
         if(!cartItems[itemId]){
             setCartItems((prev)=>({...prev,[itemId]:1}))
         }
         else{
             setCartItems((prev)=>({...prev,[itemId]:prev[itemId]+1}))
         }
+        if (token) {
+            await axios.post(url+"/api/cart/add",{itemId},{headers:{token}})
+        }
     }
 
-    const removeFromCart=(itemId)=>{
+    const removeFromCart= async (itemId)=>{
         setCartItems((prev)=>({...prev,[itemId]:prev[itemId]-1}))
+        if (token) {
+            await axios.post(url+"/api/cart/remove",{itemId},{headers:{token}})
+        }
     }
     useEffect(()=>{
         console.log(cartItems);
@@ -40,16 +50,37 @@ const StoreContextProvider=(props)=>{
         setMedList(response.data.data)
     }
 
-    useEffect(()=>{
+    const loadCartData = async (token) => {
+    try {
+        const response = await axios.post(
+            url + "/api/cart/get",
+            {},
+            { headers: { token } }
+        );
+
+        console.log("Cart response:", response.data);
+
+        setCartItems(response.data.cartData || {});
+    } catch (error) {
+        console.error("Error loading cart:", error);
+    }
+};
+
+
+    useEffect(() => {
         async function loadData() {
             await fetchMedList();
-            if (localStorage.getItem("token")){
-                setToken(localStorage.getItem("token"));
+
+            const savedToken = localStorage.getItem("token");
+
+            if (savedToken) {
+                await loadCartData(savedToken);
             }
-        
         }
+
         loadData();
-    },[])
+    }, []);
+
 
     const contextValue={
        food_list,
