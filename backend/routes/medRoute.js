@@ -1,28 +1,23 @@
 import express from "express"
-import { addMed,listMed,removeMed } from "../controllers/pharmacyController.js"
 import multer from "multer"
+import { CloudinaryStorage } from "multer-storage-cloudinary"
+import cloudinary from "../config/cloudinary.js"
+import {addMed,listMed,removeMed} from "../controllers/pharmacyController.js"
 
 const medRouter = express.Router();
 
-//image storage engine
-
-const storage = multer.diskStorage({
-    destination:"uploads",
-    filename:(req,file,cb)=>{
-        return cb(null,`${Date.now()}${file.originalname}`)
+const storage = new CloudinaryStorage({
+    cloudinary: cloudinary,
+    params: {
+        folder: "pharmacy-medicines",
+        allowed_formats: ["jpg", "jpeg", "png", "webp"]
     }
-})
+});
 
-const upload = multer({storage:storage})
+const upload = multer({ storage });
 
-medRouter.post("/add",upload.single("image"),addMed)
-medRouter.get("/list",listMed)
-medRouter.post("/remove",removeMed);
-
-
-
-
-
-
+medRouter.post("/add", upload.single("image"), addMed);
+medRouter.get("/list", listMed);
+medRouter.post("/remove", removeMed);
 
 export default medRouter;
