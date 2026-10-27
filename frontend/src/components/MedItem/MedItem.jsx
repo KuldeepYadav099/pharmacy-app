@@ -11,7 +11,7 @@ const MedItem = ({ id, name, price, description, image }) => {
   return (
     <div className='med-item'>
       <div className="med-item-image-container">
-        <img className='med-item-image' src={url+"/images/"+image} alt="" />
+        <img className='med-item-image' src={image} alt={name} />
         {!cartItems[id]
             ?(<img className='add' onClick={()=>addToCart(id)} src={assets.add_icon_white} alt="" />)
             :(<div className='med-item-counter'>

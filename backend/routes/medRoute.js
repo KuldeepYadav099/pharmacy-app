@@ -12,7 +12,7 @@ const storage = new CloudinaryStorage({
         folder: "pharmacy-medicines",
         allowed_formats: ["jpg", "jpeg", "png", "webp"]
     }
-});
+})
 
 const upload = multer({ storage });
 
