@@ -20,29 +20,52 @@ const Add = ({url}) => {
       setData(data=>({...data,[name]:value}))
     }
 
-      const onSubmitHandler = async (event) => {
-        event.preventDefault();
+const onSubmitHandler = async (event) => {
+    event.preventDefault();
+
+    try {
+        if (!image) {
+            toast.error("Please select an image");
+            return;
+        }
+
         const formData = new FormData();
-        formData.append("name",data.name)
-        formData.append("description",data.description)
-        formData.append("price",Number(data.price))
-        formData.append("category",data.category)
-        formData.append("image",image)
-        const response = await axios.post(`${url}/api/med/add`,formData);
+        formData.append("name", data.name);
+        formData.append("description", data.description);
+        formData.append("price", Number(data.price));
+        formData.append("category", data.category);
+        formData.append("image", image);
+
+        const response = await axios.post(
+            `${url}/api/med/add`,
+            formData
+        )
+
         if (response.data.success) {
-          setData({
-            name:"",
-            description:"",
-            price:"",
-            category:"tablets"
-          })
-          setImage(false)
-          toast.success(response.data.message)
+            toast.success(response.data.message || "Medicine added successfully");
+
+            setData({
+                name: "",
+                description: "",
+                price: "",
+                category: "Tablets"
+            })
+
+            setImage(false);
+        } else {
+            toast.error(response.data.message || "Medicine not added");
         }
-        else{
-          toast.error(response.data.message)
-        }
+
+    } catch (error) {
+        console.error("Add medicine error:", error);
+
+        toast.error(
+            error.response?.data?.message ||
+            error.message ||
+            "Something went wrong while adding medicine"
+        )
     }
+}
 
   return (
     <div className='add'>

@@ -14,4 +14,4 @@ export const assets ={
     parcel_icon
 }
 
-export const url = 'https://pharmacy-admin-panel.vercel.app/'
+export const url = 'https://pharmacy-backend-nu.vercel.app'
