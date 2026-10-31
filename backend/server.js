@@ -10,7 +10,6 @@ import orderRouter from "./routes/orderRoute.js"
 
 //app config
 const app = express()
-const port = 4000
 
 //middleware
 app.use(express.json())
@@ -30,8 +29,13 @@ app.get("/",(req,res)=>{
     res.send("API Working")
 })
 
-app.listen(port,()=>{
-    console.log(`Server Started on http://localhost:${port}`)
-})
+const port = process.env.PORT || 4000
 
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`Server Started on http://localhost:${port}`)
+  })
+}
+
+export default app
 // mongodb+srv://<db_username>:uS8eTGTCk50K3ZAn@cluster0.0hoiq4y.mongodb.net/?
