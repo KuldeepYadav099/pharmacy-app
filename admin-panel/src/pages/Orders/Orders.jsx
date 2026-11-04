@@ -3,13 +3,15 @@ import './Orders.css'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { assets } from '../../assets/assets'
+import { useAdmin } from '../../context/AdminContext'
 
 const Orders = ({ url }) => {
   const [orders, setOrders] = useState([])
+  const { token } = useAdmin()
 
   const fetchAllOrders = async () => {
     try {
-      const response = await axios.get(url + '/api/order/list')
+      const response = await axios.get(url + '/api/order/list', { headers: { token } })
 
       if (response.data.success) {
         setOrders(response.data.data)
@@ -29,7 +31,8 @@ const Orders = ({ url }) => {
         {
           orderId,
           status: event.target.value
-        }
+        },
+        { headers: { token } }
       )
 
       if (response.data.success) {

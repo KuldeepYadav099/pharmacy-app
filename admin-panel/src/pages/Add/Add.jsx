@@ -3,10 +3,12 @@ import './Add.css'
 import { assets } from '../../assets/assets'
 import axios from "axios"
 import { toast } from 'react-toastify'
+import { useAdmin } from '../../context/AdminContext'
 
 const Add = ({url}) => {
 
     const [image,setImage] = useState(false);
+    const { token } = useAdmin();
     const [data,setData] = useState({
       name:"",
       description:"",
@@ -38,7 +40,8 @@ const onSubmitHandler = async (event) => {
 
         const response = await axios.post(
             `${url}/api/med/add`,
-            formData
+            formData,
+            { headers: { token } }
         )
 
         if (response.data.success) {

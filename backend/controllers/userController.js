@@ -20,7 +20,7 @@ const loginUser = async (req,res) => {
             return res.json({success:false,message:"Invalid credentials"})
         }
 
-        const token = createToken(user._id);
+        const token = createToken(user._id, user.role || "customer");
         res.json({success:true,token})
 
     } catch (error) {
@@ -30,8 +30,25 @@ const loginUser = async (req,res) => {
 
 }
 
-const createToken = (id) => {
-    return jwt.sign({id},process.env.JWT_SECRET)
+const createToken = (id, role = "customer") => {
+    return jwt.sign({ id: id.toString(), role }, process.env.JWT_SECRET, { expiresIn: "1d" })
+}
+
+// Admin login is separate from customer login. Customer accounts are rejected.
+const loginAdmin = async (req, res) => {
+    try {
+        const email = String(req.body.email || "").trim().toLowerCase();
+        const password = String(req.body.password || "");
+        if (!email || !password) return res.status(400).json({ success: false, message: "Email and password are required" });
+        const admin = await userModel.findOne({ email, role: "admin" });
+        if (!admin) return res.status(401).json({ success: false, message: "Invalid admin credentials" });
+        const matched = await bcrypt.compare(password, admin.password);
+        if (!matched) return res.status(401).json({ success: false, message: "Invalid admin credentials" });
+        return res.json({ success: true, token: createToken(admin._id, "admin"), admin: { name: admin.name, email: admin.email } });
+    } catch (error) {
+        console.error("Admin login error:", error);
+        return res.status(500).json({ success: false, message: "Unable to log in right now" });
+    }
 }
 
 //register user
@@ -64,7 +81,7 @@ const registerUser = async (req,res) => {
         })
 
         const user = await newUser.save()
-        const token = createToken(user._id)
+        const token = createToken(user._id, "customer")
         res.json({success:true,token});
     } catch (error) {
         console.log(error);
@@ -74,4 +91,4 @@ const registerUser = async (req,res) => {
 
 }
 
-export {loginUser,registerUser}
+export {loginUser,registerUser,loginAdmin}

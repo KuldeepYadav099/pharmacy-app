@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react'
 import './List.css'
 import axios from "axios"
 import { toast } from "react-toastify"
+import { useAdmin } from '../../context/AdminContext'
 
 const List = ({url}) => {
 
   const [list, setList] = useState([]);
+  const { token } = useAdmin();
 
   const fetchList = async () => {
     const response = await axios.get(`${url}/api/med/list`);
@@ -18,7 +20,7 @@ const List = ({url}) => {
   }
 
   const removeMed = async(medId) => {
-    const response = await axios.post(`${url}/api/med/remove`,{id:medId});
+    const response = await axios.post(`${url}/api/med/remove`,{id:medId},{headers:{token}});
     await fetchList();
     if (response.data.success) {
       toast.success(response.data.message)
