@@ -130,19 +130,19 @@ It allows users to explore medicines, manage their shopping carts, place orders 
 
 <!-- Add your screenshot: screenshots/home.png -->
 
-![Homepage](screenshots/home.png)
+![Homepage](screenshot/home.png)
 
 ### 💊 Medicine Collection
 
-![Medicine Collection](screenshots/medicines.png)
+![Medicine Collection](screenshot/medicine.png)
 
 ### 🛒 Shopping Cart
 
-![Shopping Cart](screenshots/cart.png)
+![Shopping Cart](screenshot/shopping%20cart.png)
 
 ### ⚙️ Admin Dashboard
 
-![Admin Dashboard](screenshots/admin.png)
+![Admin Dashboard](screenshot/admin%20panel.png)
 
 ---
 
