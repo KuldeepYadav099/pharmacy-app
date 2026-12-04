@@ -1,5 +1,3 @@
-
-
 \<div align="center">
 
 \<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:00C9A7,50:007CF0,100:7928CA&height=220&section=header&text=MEDICARE&fontSize=65&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Your%20Health%2C%20Our%20Priority&descAlignY=55&descSize=20](https://capsule-render.vercel.app/api?type=waving\&color=0:00C9A7,50:007CF0,100:7928CA\&height=220\&section=header\&text=MEDICARE\&fontSize=65\&fontColor=ffffff\&animation=fadeIn\&fontAlignY=35\&desc=Your%20Health%2C%20Our%20Priority\&descAlignY=55\&descSize=20)" width="100%"/>
