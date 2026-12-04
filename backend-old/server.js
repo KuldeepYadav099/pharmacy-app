@@ -38,4 +38,3 @@ if (!process.env.VERCEL) {
 }
 
 export default app
-// mongodb+srv://<db_username>:uS8eTGTCk50K3ZAn@cluster0.0hoiq4y.mongodb.net/?
