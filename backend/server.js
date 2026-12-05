@@ -13,7 +13,14 @@ const app = express()
 
 //middleware
 app.use(express.json())
-app.use(cors())
+app.use(cors({
+  origin: [
+    "https://pharmacy-frontend-tan.vercel.app",
+    "https://pharmacy-admin-panel.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:5174"
+  ]
+}))
 
 //db connection
 connectDB();
