@@ -264,12 +264,24 @@ npm run dev
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=23&duration=2000&pause=500&color=00C9A7&center=true&width=600&lines=BUILDING+IDEAS+INTO+REALITY;LEARNING.+CODING.+CREATING.;ONE+PROJECT+AT+A+TIME." />
 
-### 👨‍💻 Developed with ❤️
+### 👥 Meet The Team
 
-**A Student Developer**
+**MediCare — Developed with ❤️ by our team**
+
+<br/>
+
+<a href="https://www.linkedin.com/in/kuldeep-yadav-b526b043a/"><img src="https://img.shields.io/badge/Kuldeep_Yadav-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Kuldeep Yadav LinkedIn"/></a>
+<a href="https://www.linkedin.com/in/vivek-yadav-765054318/"><img src="https://img.shields.io/badge/Vivek_Yadav-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Vivek Yadav LinkedIn"/></a>
+
+<br/>
+
+<a href="https://www.linkedin.com/in/manish-kumar-696914388/"><img src="https://img.shields.io/badge/Manish_Kumar-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Manish Kumar LinkedIn"/></a>
+<a href="https://www.linkedin.com/in/slok-sharma-b213393a9/"><img src="https://img.shields.io/badge/Slok_Sharma-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Slok Sharma LinkedIn"/></a>
+
+<br/><br/>
 
 <img src="https://img.shields.io/badge/FOCUS-FULL_STACK_DEVELOPMENT-00C9A7?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/PASSION-CODING-007CF0?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/PASSION-COLLABORATION-007CF0?style=for-the-badge"/>
 
 <br/><br/>
 
