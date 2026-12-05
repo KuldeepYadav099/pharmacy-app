@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# secrets - never commit these
+.env
+.env.*
+**/.env
+**/.env.*
+
+# build output
+dist/
+build/
+
+# logs and OS files
+*.log
+.DS_Store
+
+# editor
+.vscode/
+.idea/
