@@ -288,3 +288,8 @@ npm run dev
 ### 💊 MEDICARE — YOUR HEALTH, OUR PRIORITY.
 
 </div>
+## License & Copyright
+
+© 2026 Kuldeep Yadav and team members (Vivek, Slok Sharma, Manish). All rights reserved.
+This project is shared for viewing only. Copying or reusing the code
+without written permission is not allowed. See the LICENSE file.
